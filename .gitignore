@@ -5,6 +5,8 @@ quartus/incremental_db/
 *.rpt
 *.qmsg
 *.summary
+*.done
+*.smsg
 *.pin
 *.jdi
 *.jditmp
