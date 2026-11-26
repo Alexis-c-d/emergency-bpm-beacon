@@ -2,7 +2,7 @@
 
 A hardware proof of concept for a silent emergency-beacon system that monitors heart rate, detects abnormal or missing pulse conditions, and alerts a separate guardian user. The system combines a DE10-Lite FPGA, two ESP32 devices, UART, and ESP-NOW.
 
-This repository contains the implementation as it currently stands: **ESP-NOW is used for the wireless guardian link**. LoRa/SX1262 was considered and replaced in this version to simplify a reliable local proof of concept.
+This repository contains the current proof of concept: **ESP-NOW provides the short-range wireless guardian link**. The implementation is designed to grow into a scalable emergency platform, with **LoRa/SX1262 and other equipment planned for longer-range deployments**. The transport layer can evolve without changing the FPGA-based sensing and alert core.
 
 > **Safety notice:** This project is a prototype and is **not a medical device**. It must not be used for diagnosis, emergency response, or as a substitute for professional medical monitoring or communications equipment.
 
@@ -217,8 +217,10 @@ The FPGA project was successfully fitted in Quartus:
 - Compare the analog and MAX30102 implementations against a reference monitor.
 
 ### Communications
-- Evaluate LoRa/SX1262 for longer-range guardian communication.
-- Add LoRaWAN or cellular fallback for outdoor or out-of-range operation.
+- Transition the guardian link from ESP-NOW to LoRa/SX1262 for longer-range communication.
+- Add LoRaWAN gateways and cellular fallback for outdoor or out-of-range operation.
+- Support multiple wearers, guardians, devices, and alert zones.
+- Adapt the transport abstraction so ESP-NOW, LoRa, LoRaWAN, cellular, Wi-Fi, and future radios can share the same alert format.
 - Use authenticated, encrypted, and replay-resistant message framing.
 - Add confirmed delivery, unique device IDs, and guardian pairing.
 - Replace fixed MAC addresses with device provisioning.
@@ -253,4 +255,6 @@ The FPGA project was successfully fitted in Quartus:
 
 ## Repository Status
 
-The repository is an engineering proof of concept. The RTL and testbench sources are organized for extension, and the project includes compiled Quartus artifacts to document the successful FPGA build. Hardware behavior should be validated on the actual DE10-Lite and ESP32 boards before relying on the system.
+The repository is an engineering proof of concept using ESP-NOW for a short-range local guardian link. It establishes the FPGA sensing and alert core, heartbeat input, local gesture handling, guardian output, and reliable message-confirmation behavior needed before scaling.
+
+LoRa, LoRaWAN, cellular connectivity, additional sensor and guardian equipment, secure device pairing, and multi-user support are planned evolution stages rather than claims of completed functionality. The RTL and testbench sources are organized for extension, and the project includes compiled Quartus artifacts to document the successful FPGA build. Hardware behavior should be validated on the actual DE10-Lite and ESP32 boards before relying on the system.
