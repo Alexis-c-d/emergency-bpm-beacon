@@ -12,7 +12,7 @@ This repository contains the current proof of concept: **ESP-NOW provides the sh
 Pulse sensor or simulation
           |
           v
- ESP32 beacon  --UART 115200-->  FPGA  --UART 115200-->  ESP32 beacon
+ ESP32 beacon  --UART 115200-->  FPGA
           |                         |
           |                         +-- BPM watchdog
           |                         +-- button gesture decoder
